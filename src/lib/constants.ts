@@ -89,6 +89,9 @@ export const DASP_RATES = {
 } as const;
 export type DaspKind = keyof typeof DASP_RATES;
 
+/** 학생비자(500)로 학기 중에 2주 동안 일할 수 있는 시간. 석사 연구과정과 박사과정은 제한이 없다. */
+export const STUDENT_FORTNIGHT_HOURS = 48;
+
 /** 실시간 환율이 아니다. 사용자가 고쳐 쓰는 참고용 기본값이다. */
 export const DEFAULT_KRW_PER_AUD = 920;
 
@@ -160,6 +163,10 @@ export const SOURCES = {
   taxResidency: {
     label: "ATO, Your tax residency",
     url: "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency",
+  },
+  studentVisa: {
+    label: "Home Affairs, Student visa (subclass 500)",
+    url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
   },
   superGuarantee: {
     label: "ATO, Super guarantee",

@@ -11,6 +11,7 @@ import {
   DEFAULT_MULTIPLIERS,
   casualRate,
   payByPeriod,
+  studentPayByPeriod,
   weekCrossingFirstBracket,
   weeklyPay,
   type DayKind,
@@ -20,6 +21,7 @@ import { Choice, NumberField, NumberInput, useNumber } from "../fields";
 import { FxField, useFx } from "../fx";
 import { Payslip } from "../payslip";
 import { CalculatorLayout, Notice, Panel } from "../ui";
+import { StudentHoursNotice, StudentRefundNotice, VisaChoice, useVisa } from "../visa";
 
 const EMPLOYMENT = [
   { value: "casual", label: "캐주얼" },
@@ -44,6 +46,7 @@ const toNumbers = (texts: TextByDay, max: (kind: DayKind) => number) =>
 
 export function WageCalculator() {
   const fx = useFx();
+  const isStudent = useVisa() === "student";
   const [employment, setEmployment] = useState<Employment>("casual");
   const baseRate = useNumber(NATIONAL_MINIMUM_WAGE.toFixed(2), 500);
   const weeks = useNumber("48", 52);
@@ -63,8 +66,10 @@ export function WageCalculator() {
     toNumbers(hours, (kind) => MAX_HOURS[kind]),
     toNumbers(texts, () => MAX_MULTIPLIER),
   );
-  const pay = payByPeriod(week.gross, weeks.value, STATUS);
-  const crossing = weekCrossingFirstBracket(week.gross, weeks.value);
+  const pay = isStudent
+    ? studentPayByPeriod(week.gross, weeks.value)
+    : payByPeriod(week.gross, weeks.value, STATUS);
+  const crossing = isStudent ? null : weekCrossingFirstBracket(week.gross, weeks.value);
   const earlyNet = week.gross - withheldFromPay(week.gross, 0, STATUS);
   const lateNet = week.gross - withheldFromPay(week.gross, 45_000, STATUS);
 
@@ -72,6 +77,7 @@ export function WageCalculator() {
     <CalculatorLayout
       inputs={
         <Panel>
+          <VisaChoice />
           <Choice label="고용 형태" value={employment} onChange={setEmployment} options={EMPLOYMENT} />
           <NumberField
             label="정규직 기준 기본 시급"
@@ -133,25 +139,32 @@ export function WageCalculator() {
               </button>
             )}
           </div>
+          <StudentHoursNotice weeklyHours={week.hours} />
           <NumberField
             label="1년에 일하는 주 수"
             field={weeks}
             suffix="주"
-            hint="이동하거나 쉬는 기간을 빼고 넣으세요. 연 소득과 세율 구간을 정하는 데 써요."
+            hint={`이동하거나 쉬는 기간을 빼고 넣으세요. 연 소득과 ${isStudent ? "예상 환급액" : "세율 구간"}을 정하는 데 써요.`}
           />
           <FxField />
         </Panel>
       }
       results={
         <>
-          <Payslip heading={`Payslip 급여명세서 (주 ${Number(week.hours.toFixed(2))}시간)`} netLabel="평균 주급 실수령" pay={pay.week}>
+          <Payslip heading={`Payslip 급여명세서 (주 ${Number(week.hours.toFixed(2))}시간)`} netLabel={isStudent ? "주급 실수령" : "평균 주급 실수령"} pay={pay.week}>
             {crossing && (
               <p className="mt-4 text-sm text-soft">
                 연 소득이 $45,000를 넘어서 1년 평균으로 계산했어요. 실제 명세서에는 {crossing}주차 전까지{" "}
                 {aud(earlyNet)}, 그 뒤로는 {aud(lateNet)}가 찍혀요.
               </p>
             )}
+            {isStudent && (
+              <p className="mt-4 text-sm text-soft">
+                세법상 거주자가 TFN을 내고 이 일터에서 비과세 한도(tax-free threshold)를 청구했을 때 떼는 금액이에요.
+              </p>
+            )}
           </Payslip>
+          {isStudent && <StudentRefundNotice year={pay.year} weeks={weeks.value} />}
           <section className="rounded-md bg-sheet px-5 py-5 sm:px-7">
             <h2 className="text-lg">기간별 실수령</h2>
             <dl className="mt-2">

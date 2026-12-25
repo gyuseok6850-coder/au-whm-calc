@@ -12,7 +12,8 @@ const FIGURES = [
   ["전국 최저시급", aud(NATIONAL_MINIMUM_WAGE), `주 38시간 ${aud(NATIONAL_MINIMUM_WEEKLY)}, 21세 이상`],
   ["캐주얼 최저시급", aud(CASUAL_MINIMUM_WAGE), "25% 로딩 포함"],
   ["워홀 소득세", "15%", "$45,000까지. 넘은 금액은 30%부터"],
-  ["TFN 미제출", "45%", "소득과 관계없이 원천징수"],
+  ["유학생(거주자) 비과세 한도", "$18,200", "1년 기준. 넘은 금액은 15%부터"],
+  ["TFN 미제출", "45%", "워홀 기준 원천징수. 유학생은 47%"],
   ["Super", "12%", "급여와 별도로 고용주가 적립"],
   ["DASP 세율", "65%", "워홀 비자 기준. 다른 임시비자는 35%"],
 ] as const;
@@ -20,7 +21,7 @@ const FIGURES = [
 const FAQS = [
   {
     q: "유학생도 이 계산기를 쓸 수 있나요?",
-    a: "시급, 주말 할증, Super 계산은 학생비자에도 똑같이 쓸 수 있습니다. 다만 이 화면과 주급 계산기, 저축 시뮬레이터의 실수령액은 417·462 비자의 워홀 세율을 씁니다. 유학생은 세금 계산기에서 ‘학생비자 (거주자)’를 고르면 $18,200 비과세 한도를 반영한 1년 세금과 환급액을 볼 수 있고, Super 환급 계산기에는 유학생 세율 35%가 함께 나옵니다.",
+    a: "네. 계산기에서 ‘학생비자 (거주자)’를 고르면 ATO의 거주자 원천징수 기준으로 실수령액을 계산합니다. 6개월 이상 과정에 다니며 호주에서 생활하는 유학생을 기준으로 하고, 고른 비자는 다른 계산기로 옮겨도 유지됩니다. 급여에서 떼인 세금이 1년 세금보다 많으면 Tax Return 때 돌려받는데, 이 금액은 세금 계산기에서 확인할 수 있습니다. 학기 중 근무시간은 2주에 48시간으로 제한됩니다.",
   },
   {
     q: "계산 결과가 급여명세서와 조금 달라요. 왜 그런가요?",
@@ -37,7 +38,7 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
       <h1 className="text-[1.75rem] sm:text-[2.75rem]">이번 주 일한 돈, 통장에는 얼마 들어올까요?</h1>
       <p className="mt-3 max-w-2xl text-soft">
-        시급과 근무시간을 넣으면 워홀 세금을 뺀 실수령액이 바로 나와요. 2026년 7월부터 적용된 2026–27 공식 수치로
+        비자를 고르고 시급과 근무시간을 넣으면 세금을 뺀 실수령액이 바로 나와요. 2026년 7월부터 적용된 2026–27 공식 수치로
         계산해요.
       </p>
       <div className="mt-8">
@@ -71,7 +72,7 @@ export default function HomePage() {
           <RouteList routes={routesIn("guide")} />
         </section>
         <FaqSection faqs={FAQS} />
-        <SourceList keys={["minimumWage", "whmRates", "superGuarantee", "dasp"]} />
+        <SourceList keys={["minimumWage", "whmRates", "residentWithholding", "studentVisa", "superGuarantee", "dasp"]} />
       </div>
       <WebApplicationLd path="/" />
     </div>

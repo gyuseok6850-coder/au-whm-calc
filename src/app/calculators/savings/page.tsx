@@ -10,10 +10,10 @@ export default function Page() {
   return (
     <CalculatorPage
       path={PATH}
-      heading="워홀 저축과 귀국 자금 시뮬레이터"
+      heading="워홀·유학생 저축과 귀국 자금 시뮬레이터"
       intro="주급에서 생활비를 빼면 한 달에 얼마가 남고, 1년 뒤 한국에 얼마를 가져갈 수 있는지 계산해요."
       calculator={<SavingsCalculator />}
-      sources={["whmRates", "minimumWage", "dasp"]}
+      sources={["whmRates", "residentWithholding", "studentVisa", "minimumWage", "dasp"]}
       faqs={[
         {
           q: "생활비 기본값은 호주 평균인가요?",
@@ -33,6 +33,10 @@ export default function Page() {
       <p>
         1년 실수령은 세금을 뺀 주급에 일하는 주 수를 곱한 금액입니다. 생활비는 일하지 않는 주에도 나가므로 주간 지출은
         52주, 월간 지출은 12개월로 계산합니다. 둘의 차이가 1년 저축이고, 12로 나누면 한 달 평균입니다.
+      </p>
+      <p>
+        학생비자를 고르면 거주자 원천징수 기준으로 세금을 뺍니다. 학비는 생활비 항목에 없으므로 직접 부담한다면 여가·기타나
+        초기 정착비에 더하세요. Tax Return 환급액과 Super 환급액은 받는 시점이 달라 저축에 넣지 않고 따로 보여 줍니다.
       </p>
       <p>
         초기 정착비 회수 시점은 저축이 1년 동안 고르게 쌓인다고 보고 구합니다. 도착 직후 일을 구하는 데 시간이 걸리면

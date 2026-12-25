@@ -1,7 +1,8 @@
 import { CASUAL_LOADING, WHM_FIRST_BRACKET_LIMIT } from "./constants";
 import { cents, safe } from "./num";
+import { residentTax, residentWeeklyWithholding } from "./resident-tax";
 import { superGuarantee } from "./super";
-import { withheldFromPay, withheldTax, type TaxStatus } from "./tax";
+import { taxReturn, withheldFromPay, withheldTax, type TaxReturn, type TaxStatus } from "./tax";
 
 export type Employment = "permanent" | "casual";
 export const DAY_KINDS = ["weekday", "saturday", "sunday", "publicHoliday"] as const;
@@ -67,6 +68,35 @@ export function payByPeriod(weeklyGross: number, weeksPerYear: number, status: T
     month: scale(year, (perWeek * 52) / 12),
     year,
   };
+}
+
+/**
+ * 유학생(거주자)의 주급 명세서. TFN 을 내고 비과세 한도를 청구했다고 본다.
+ * 워홀과 달리 떼는 세금이 누적 소득이 아니라 그 주의 급여로 정해진다.
+ */
+export function studentPay(weeklyGross: number): PeriodPay {
+  const gross = cents(safe(weeklyGross));
+  const tax = residentWeeklyWithholding(gross, true);
+  return { gross, tax, net: cents(gross - tax), super: superGuarantee(gross) };
+}
+
+/** 매주 같은 급여를 받는다고 볼 때 통장에 들어오는 돈. 환급은 넣지 않는다. */
+export function studentPayByPeriod(weeklyGross: number, weeksPerYear: number) {
+  const week = studentPay(weeklyGross);
+  return {
+    week,
+    fortnight: scale(week, 2),
+    month: scale(week, 52 / 12),
+    year: scale(week, safe(weeksPerYear, 52)),
+  };
+}
+
+/** 1년 내내 거주자였던 유학생이 메디케어 면제 없이 신고했을 때의 정산 결과 */
+export function studentTaxReturn(year: PeriodPay): TaxReturn {
+  return taxReturn(
+    { income: year.gross, deductions: 0, withheld: year.tax },
+    (income) => residentTax(income, { monthsResident: 12, medicareExempt: false }).total,
+  );
 }
 
 /** 회계연도 초반의 급여명세서 한 장 (누적 소득 $45,000 이하) */

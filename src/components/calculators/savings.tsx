@@ -5,15 +5,17 @@ import { NATIONAL_MINIMUM_WAGE } from "@/lib/constants";
 import { aud, krw, toKrw } from "@/lib/format";
 import { savingsPlan } from "@/lib/savings";
 import { dasp, superBalance } from "@/lib/super";
-import { casualRate, payByPeriod } from "@/lib/wage";
+import { casualRate, payByPeriod, studentPayByPeriod } from "@/lib/wage";
 import { Choice, NumberField, useNumber } from "../fields";
 import { FxField, useFx } from "../fx";
 import { CalculatorLayout, Notice, Panel } from "../ui";
+import { StudentRefundNotice, VisaChoice, useVisa } from "../visa";
 
 const STATUS = { hasTfn: true, registeredEmployer: true };
 
 export function SavingsCalculator() {
   const fx = useFx();
+  const isStudent = useVisa() === "student";
   const [mode, setMode] = useState<"gross" | "net">("gross");
   const gross = useNumber((casualRate(NATIONAL_MINIMUM_WAGE) * 38).toFixed(2), 100_000);
   const net = useNumber("1000", 100_000);
@@ -26,7 +28,9 @@ export function SavingsCalculator() {
   const insurance = useNumber("60", 100_000);
   const setupCost = useNumber("3500", 1_000_000);
 
-  const pay = payByPeriod(gross.value, weeks.value, STATUS);
+  const pay = isStudent
+    ? studentPayByPeriod(gross.value, weeks.value)
+    : payByPeriod(gross.value, weeks.value, STATUS);
   const weeklyNet = mode === "gross" ? pay.week.net : net.value;
   const plan = savingsPlan({
     weeklyNet,
@@ -38,7 +42,7 @@ export function SavingsCalculator() {
   const inDeficit = plan.yearlyShortfall > 0;
   const refund = dasp(
     superBalance({ earnings: pay.year.gross, applyContributionsTax: true, fees: 0 }).balance,
-    "whm",
+    isStudent ? "temporaryTaxed" : "whm",
   ).net;
   const breakEven = plan.breakEvenWeeks;
 
@@ -46,6 +50,7 @@ export function SavingsCalculator() {
     <CalculatorLayout
       inputs={
         <Panel>
+          <VisaChoice />
           <Choice
             label="주급 입력 방식"
             value={mode}
@@ -60,7 +65,11 @@ export function SavingsCalculator() {
               label="세전 주급"
               field={gross}
               prefix="$"
-              hint={`워홀 세금을 빼면 1년 평균 ${aud(weeklyNet)}예요. 기본값은 캐주얼 최저시급으로 38시간 일한 금액이에요.`}
+              hint={
+                isStudent
+                  ? `거주자 세금을 떼면 ${aud(weeklyNet)}예요. 학기 중에는 2주에 48시간까지만 일할 수 있어요. 캐주얼 최저시급으로 주 24시간이면 세전 ${aud(casualRate(NATIONAL_MINIMUM_WAGE) * 24)}예요.`
+                  : `워홀 세금을 빼면 1년 평균 ${aud(weeklyNet)}예요. 기본값은 캐주얼 최저시급으로 38시간 일한 금액이에요.`
+              }
             />
           ) : (
             <NumberField label="통장에 들어오는 주급" field={net} prefix="$" />
@@ -164,10 +173,12 @@ export function SavingsCalculator() {
               </p>
             </section>
           )}
+          {mode === "gross" && isStudent && <StudentRefundNotice year={pay.year} weeks={weeks.value} />}
           {mode === "gross" && refund > 0 && (
             <Notice title={`귀국 후 Super 환급은 별도로 약 ${aud(refund)}`}>
               원화로 {krw(toKrw(refund, fx.value))} 정도예요. 비자가 끝나고 호주를 떠난 뒤 신청하는 돈이라 귀국 자금에
               더하지 않았어요. 펀드 수수료는 빼지 않은 금액이에요.
+              {isStudent && " 학생비자로만 일했을 때의 세율 35%로 계산했어요."}
             </Notice>
           )}
         </>

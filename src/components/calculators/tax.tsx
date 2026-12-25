@@ -10,6 +10,7 @@ import { BracketChart } from "../bracket-chart";
 import { Choice, NumberField, useNumber } from "../fields";
 import { FxField, useFx } from "../fx";
 import { CalculatorLayout, Notice, Panel } from "../ui";
+import { VisaChoice, useVisa } from "../visa";
 
 function Row({ label, value, minus = false }: { label: string; value: number; minus?: boolean }) {
   return (
@@ -25,7 +26,7 @@ function Row({ label, value, minus = false }: { label: string; value: number; mi
 
 export function TaxCalculator() {
   const fx = useFx();
-  const [visa, setVisa] = useState<"whm" | "student">("whm");
+  const isStudent = useVisa() === "student";
   const income = useNumber("52000");
   const deductions = useNumber("0");
   const typedWithheld = useNumber("0");
@@ -39,7 +40,6 @@ export function TaxCalculator() {
   const [threshold, setThreshold] = useState<"claimed" | "unclaimed">("claimed");
   const [medicare, setMedicare] = useState<"exempt" | "liable">("liable");
 
-  const isStudent = visa === "student";
   const hasTfn = tfn === "yes";
   const residentStatus = { monthsResident: months.value, medicareExempt: medicare === "exempt" };
   const assess = isStudent ? (taxable: number) => residentTax(taxable, residentStatus).total : whmTax;
@@ -70,20 +70,7 @@ export function TaxCalculator() {
     <CalculatorLayout
       inputs={
         <Panel>
-          <Choice
-            label="어떤 비자로 일했나요?"
-            value={visa}
-            onChange={setVisa}
-            options={[
-              { value: "whm", label: "워홀 417·462" },
-              { value: "student", label: "학생비자 (거주자)" },
-            ]}
-            hint={
-              isStudent
-                ? "6개월 이상 과정에 등록해 호주에서 지내는 유학생은 보통 세법상 거주자예요. 6개월보다 짧은 과정이라면 비거주자로 보아 첫 $1부터 30%가 붙을 수 있어요."
-                : undefined
-            }
-          />
+          <VisaChoice />
           <NumberField
             label={isStudent ? "한 회계연도의 급여 소득 (세전)" : "한 회계연도의 워홀 소득 (세전)"}
             field={income}
