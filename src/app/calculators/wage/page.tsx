@@ -44,7 +44,8 @@ export default function Page() {
         기본값은 호스피탈리티와 리테일 Award의 일반 근무 비율입니다. 매니저 직급, 교대근무, 야간 근무, 농장이나 청소처럼
         다른 Award를 따르는 일자리는 비율이 다릅니다. 자세한 내용은{" "}
         <Link href="/guides/penalty-rates-basics">주말·공휴일 수당 가이드</Link>에 정리했습니다. 유학생은 근무시간과
-        시급 계산은 같지만 세금 계산 방식이 다르므로 세전 금액과 Super를 참고하세요.
+        시급 계산은 같지만 세율이 다르므로 여기서는 세전 금액과 Super를 참고하고, 세금은{" "}
+        <Link href="/calculators/tax">세금 계산기</Link>에서 학생비자를 골라 확인하세요.
       </p>
     </CalculatorPage>
   );

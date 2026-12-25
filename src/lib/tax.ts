@@ -14,7 +14,7 @@ export function splitByBracket(income: number, brackets: readonly Bracket[]): Br
   });
 }
 
-function taxOn(income: number, brackets: readonly Bracket[]): number {
+export function taxOn(income: number, brackets: readonly Bracket[]): number {
   const total = safe(income);
   return cents(
     brackets.reduce(
@@ -47,18 +47,22 @@ export function withheldFromPay(pay: number, earlier: number, status: TaxStatus)
 
 export interface TaxReturn {
   taxableIncome: number;
-  /** 확정 세액. TFN 을 갖고 신고하면 원천징수 방식과 무관하게 WHM 세율로 정산된다. */
+  /** 확정 세액. TFN 을 갖고 신고하면 원천징수 방식과 무관하게 본인 세율로 정산된다. */
   liability: number;
   withheld: number;
   refund: number;
   owing: number;
 }
 
-export function taxReturn(input: { income: number; deductions: number; withheld: number }): TaxReturn {
+/** assess 는 과세소득을 받아 확정 세액을 돌려준다. 기본은 WHM 세율이다. */
+export function taxReturn(
+  input: { income: number; deductions: number; withheld: number },
+  assess: (taxableIncome: number) => number = whmTax,
+): TaxReturn {
   const income = safe(input.income);
   const taxableIncome = Math.max(0, income - safe(input.deductions));
   const withheld = Math.min(safe(input.withheld), income);
-  const liability = whmTax(taxableIncome);
+  const liability = assess(taxableIncome);
   const difference = cents(withheld - liability);
   return {
     taxableIncome,

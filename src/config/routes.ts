@@ -31,9 +31,9 @@ export const ROUTES = [
     path: "/calculators/tax",
     group: "calculator",
     label: "세금 계산기",
-    title: "호주 워홀 세금 환급 계산기 (Tax Return·$45,000 구간) | 호주 워홀 계산소",
+    title: "호주 워홀·유학생 세금 환급 계산기 (Tax Return) | 호주 워홀 계산소",
     description:
-      "417·462 비자 연 소득의 확정 세액을 구간별로 계산하고, TFN 미제출 45%나 미등록 고용주 30%로 떼인 세금의 예상 환급액과 추가 납부액을 확인합니다.",
+      "워홀(417·462)과 유학생(거주자) 세율로 1년 세금을 구간별로 계산하고, TFN 미제출이나 미등록 고용주 때문에 더 떼인 세금의 예상 환급액을 확인합니다.",
   },
   {
     path: "/calculators/super-dasp",
