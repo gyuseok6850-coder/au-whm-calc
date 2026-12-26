@@ -68,7 +68,7 @@ export default function HomePage() {
 
       <div className="mt-20 space-y-16">
         <section className="max-w-2xl">
-          <h2 className="mb-4 text-[1.375rem]">일하기 전에 읽어 두면 좋은 글</h2>
+          <h2 className="mb-4 text-[1.375rem]">출국 준비부터 귀국까지 읽어 두면 좋은 글</h2>
           <RouteList routes={routesIn("guide")} />
         </section>
         <FaqSection faqs={FAQS} />

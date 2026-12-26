@@ -21,7 +21,11 @@
 
 ## 매년 7월에 할 일
 
-공식 수치와 출처는 `src/lib/constants.ts` 에 모여 있습니다. 값을 바꾸고 `VERIFIED_ON` 을 갱신한 뒤 테스트의 기대값, `src/content/guides.ts` 와 각 페이지 본문에 직접 적힌 숫자, 공유 이미지를 확인하세요.
+공식 수치와 출처는 `src/lib/constants.ts` 에 모여 있습니다. 값을 바꾸고 `VERIFIED_ON` 을 갱신한 뒤 테스트의 기대값, `src/content/guides.ts`, `src/content/guides-journey.ts` 와 각 페이지 본문에 직접 적힌 숫자, 공유 이미지를 확인하세요.
+
+## 2027년 3월 1일에 할 일
+
+세컨 비자 요건이 88일에서 120일로 바뀝니다. `/guides/second-third-visa-88days` 에서 지난 신청 기한과 추첨 일정을 정리하세요.
 
 ## 계산 기준
 

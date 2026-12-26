@@ -92,6 +92,12 @@ export type DaspKind = keyof typeof DASP_RATES;
 /** 학생비자(500)로 학기 중에 2주 동안 일할 수 있는 시간. 석사 연구과정과 박사과정은 제한이 없다. */
 export const STUDENT_FORTNIGHT_HOURS = 48;
 
+/**
+ * 세컨·써드 비자에 필요한 지정 근무일(달력 날짜). 영국 여권은 제외.
+ * 세컨 비자는 2027-03-01 이후 접수분부터 secondVisaNew 를 적용한다.
+ */
+export const SPECIFIED_WORK_DAYS = { secondVisa: 88, secondVisaNew: 120, thirdVisa: 179 } as const;
+
 /** 실시간 환율이 아니다. 사용자가 고쳐 쓰는 참고용 기본값이다. */
 export const DEFAULT_KRW_PER_AUD = 920;
 
@@ -179,6 +185,74 @@ export const SOURCES = {
   dasp: {
     label: "ATO, Departing Australia superannuation payment (DASP)",
     url: "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp",
+  },
+  tfnApplication: {
+    label: "ATO, TFN application – permanent migrants and temporary visitors",
+    url: "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application",
+  },
+  tfnDeclaration: {
+    label: "ATO, Tax file number and withholding declarations",
+    url: "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/payments-to-employees/tax-file-number-and-withholding-declarations",
+  },
+  whmNetIncome: {
+    label: "ATO, A4 Working holiday maker net income 2026",
+    url: "https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/adjustment-questions-a1-a4-individual-tax-return-2026/a4-working-holiday-maker-net-income-2026",
+  },
+  lodgeDeadline: {
+    label: "ATO, Lodgment deadline reminder 2026",
+    url: "https://www.ato.gov.au/media-centre/the-final-countdown-ato-reminds-taxpayers-to-lodge-now",
+  },
+  lodgeBeforeLeaving: {
+    label: "ATO, Lodge your tax return before leaving Australia",
+    url: "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-before-leaving-australia",
+  },
+  lateLodgment: {
+    label: "ATO, If you don't lodge",
+    url: "https://www.ato.gov.au/individuals-and-families/financial-difficulties-and-disasters/if-you-don-t-lodge",
+  },
+  standardDeduction: {
+    label: "ATO, Standard deduction for work-related expenses",
+    url: "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses",
+  },
+  contractorSuper: {
+    label: "ATO, Work out if you have to pay super",
+    url: "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/work-out-if-you-have-to-pay-super",
+  },
+  rideSourcingGst: {
+    label: "ATO, Ride-sourcing – registrations",
+    url: "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/ride-sourcing/registrations",
+  },
+  abnEntitlement: {
+    label: "Australian Business Register, ABN entitlement",
+    url: "https://www.abr.gov.au/business-super-funds-charities/applying-abn/abn-entitlement",
+  },
+  shamContracting: {
+    label: "Fair Work Ombudsman, Sham contracting",
+    url: "https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting",
+  },
+  deliveryStandards: {
+    label: "Fair Work Ombudsman, Minimum standards for on-demand delivery workers",
+    url: "https://www.fairwork.gov.au/find-help-for/regulated-workers/minimum-standards-for-on-demand-delivery-workers",
+  },
+  firstWhv: {
+    label: "Home Affairs, First Working Holiday visa (subclass 417)",
+    url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417",
+  },
+  specifiedWork: {
+    label: "Home Affairs, Specified work (subclass 417)",
+    url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work",
+  },
+  whmRuleChanges: {
+    label: "Home Affairs, Changes to WHM visa application rules",
+    url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462",
+  },
+  whmRegistration: {
+    label: "Home Affairs, Registration and invitation process for second and third WHMs",
+    url: "https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/new-registration-and-invitation-process-for-second-and-third-whms",
+  },
+  sixMonthLimit: {
+    label: "Home Affairs, 6 month work limitation",
+    url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/6-month-work-limitation",
   },
 } as const;
 export type SourceKey = keyof typeof SOURCES;

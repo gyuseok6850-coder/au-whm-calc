@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { NATIONAL_MINIMUM_WAGE } from "@/lib/constants";
 import { aud, krw, toKrw } from "@/lib/format";
-import { savingsPlan } from "@/lib/savings";
+import { EXAMPLE_COSTS, savingsPlan } from "@/lib/savings";
 import { dasp, superBalance } from "@/lib/super";
 import { casualRate, payByPeriod, studentPayByPeriod } from "@/lib/wage";
 import { Choice, NumberField, useNumber } from "../fields";
@@ -20,13 +20,13 @@ export function SavingsCalculator() {
   const gross = useNumber((casualRate(NATIONAL_MINIMUM_WAGE) * 38).toFixed(2), 100_000);
   const net = useNumber("1000", 100_000);
   const weeks = useNumber("48", 52);
-  const rent = useNumber("250", 100_000);
-  const food = useNumber("120", 100_000);
-  const transport = useNumber("50", 100_000);
-  const other = useNumber("60", 100_000);
-  const phone = useNumber("30", 100_000);
-  const insurance = useNumber("60", 100_000);
-  const setupCost = useNumber("3500", 1_000_000);
+  const rent = useNumber(String(EXAMPLE_COSTS.weekly.rent), 100_000);
+  const food = useNumber(String(EXAMPLE_COSTS.weekly.food), 100_000);
+  const transport = useNumber(String(EXAMPLE_COSTS.weekly.transport), 100_000);
+  const other = useNumber(String(EXAMPLE_COSTS.weekly.other), 100_000);
+  const phone = useNumber(String(EXAMPLE_COSTS.monthly.phone), 100_000);
+  const insurance = useNumber(String(EXAMPLE_COSTS.monthly.insurance), 100_000);
+  const setupCost = useNumber(String(EXAMPLE_COSTS.setupCost), 1_000_000);
 
   const pay = isStudent
     ? studentPayByPeriod(gross.value, weeks.value)

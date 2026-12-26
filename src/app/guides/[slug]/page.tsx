@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaqSection, SourceList } from "@/components/ui";
+import { FaqSection, JsonLd, SourceList } from "@/components/ui";
 import { routeInfo, routesIn } from "@/config/routes";
+import { site } from "@/config/site";
 import { GUIDES } from "@/content/guides";
 import { VERIFIED_ON } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
@@ -22,12 +23,14 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function GuidePage({ params }: Props) {
   const guide = await findGuide(params);
-  const calculator = routeInfo(guide.calculator);
+  const { publishedOn = VERIFIED_ON, verifiedOn = VERIFIED_ON } = guide;
+  const url = new URL(guide.path, site.url).href;
+  const publisher = { "@type": "Organization", name: site.name, url: site.url };
   return (
     <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6 sm:pt-14">
       <article>
         <h1 className="text-[1.75rem] sm:text-4xl">{guide.heading}</h1>
-        <p className="mt-3 text-sm text-soft">{VERIFIED_ON} 공식 자료 확인</p>
+        <p className="mt-3 text-sm text-soft">{verifiedOn} 공식 자료 확인</p>
         <p className="mt-6 max-w-2xl text-lg font-medium">{guide.summary}</p>
         <div className="prose-ko">
           {guide.sections.map((section) => (
@@ -76,17 +79,21 @@ export default async function GuidePage({ params }: Props) {
       </article>
       <div className="mt-14 rounded-xl bg-sheet p-5 sm:p-7">
         <p className="font-semibold">내 숫자로 계산해 보세요</p>
-        <p className="mt-1 text-[0.9375rem] text-soft">{calculator.description}</p>
-        <Link
-          href={calculator.path}
-          className="mt-4 inline-flex min-h-12 items-center rounded-lg bg-net px-5 font-semibold text-white hover:bg-net-deep"
-        >
-          {calculator.label} 열기
-        </Link>
+        {guide.calculators.map(routeInfo).map((calculator) => (
+          <div key={calculator.path} className="mt-1 not-first-of-type:mt-6">
+            <p className="text-[0.9375rem] text-soft">{calculator.description}</p>
+            <Link
+              href={calculator.path}
+              className="mt-4 inline-flex min-h-12 items-center rounded-lg bg-net px-5 font-semibold text-white hover:bg-net-deep"
+            >
+              {calculator.label} 열기
+            </Link>
+          </div>
+        ))}
       </div>
       <div className="mt-16 space-y-16">
         <FaqSection faqs={guide.faqs} />
-        <SourceList keys={guide.sources} />
+        <SourceList keys={guide.sources} verifiedOn={verifiedOn} />
         <nav aria-label="다른 가이드" className="max-w-2xl">
           <h2 className="text-lg">다른 가이드</h2>
           <ul className="mt-2">
@@ -102,6 +109,21 @@ export default async function GuidePage({ params }: Props) {
           </ul>
         </nav>
       </div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: guide.heading,
+          description: routeInfo(guide.path).description,
+          image: new URL("/og.png", site.url).href,
+          inLanguage: "ko-KR",
+          datePublished: publishedOn,
+          dateModified: verifiedOn,
+          mainEntityOfPage: url,
+          author: publisher,
+          publisher,
+        }}
+      />
     </div>
   );
 }

@@ -3,11 +3,12 @@ import { describe, expect, it } from "vitest";
 import { ROUTES } from "@/config/routes";
 import { site } from "@/config/site";
 import { GUIDES } from "@/content/guides";
+import { SPECIFIED_WORK_DAYS } from "@/lib/constants";
 import { firstPay } from "@/lib/wage";
 
 describe("경로와 메타데이터", () => {
-  it("요청한 13개 경로가 있고 제목과 설명이 겹치지 않는다", () => {
-    expect(ROUTES).toHaveLength(13);
+  it("요청한 18개 경로가 있고 제목과 설명이 겹치지 않는다", () => {
+    expect(ROUTES).toHaveLength(18);
     for (const key of ["path", "title", "description"] as const) {
       expect(new Set(ROUTES.map((route) => route[key])).size).toBe(ROUTES.length);
     }
@@ -32,6 +33,38 @@ describe("가이드", () => {
     expect(hangul.length).toBeGreaterThanOrEqual(700);
     expect(guide.faqs.length).toBeGreaterThanOrEqual(3);
     expect(JSON.stringify(guide)).not.toMatch(/NaN|undefined|Infinity/);
+    expect(guide.calculators.length).toBeGreaterThanOrEqual(1);
+    expect(guide.calculators.every((path) => path.startsWith("/calculators/"))).toBe(true);
+  });
+
+  it("가이드끼리 같은 문장, 소제목, 질문을 되풀이하지 않는다", () => {
+    const seen = new Map<string, string>();
+    for (const guide of GUIDES) {
+      const texts = [
+        guide.summary,
+        ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.list ?? [])]),
+        ...guide.faqs.flatMap((faq) => [faq.q, faq.a]),
+      ];
+      for (const sentence of texts.flatMap((text) => text.split(/(?<=[.?!])\s+/))) {
+        if (sentence.length < 10) continue; // "네." 같은 짧은 답
+        expect(seen.get(sentence) ?? guide.slug, sentence).toBe(guide.slug);
+        seen.set(sentence, guide.slug);
+      }
+    }
+  });
+
+  it("확인하지 않은 비자비·항공료를 금액으로 적지 않는다", () => {
+    const budget = GUIDES.find((guide) => guide.slug === "whm-initial-budget-checklist")!;
+    const rows = budget.sections[0]!.table!.rows;
+    for (const item of ["비자 신청비", "항공권"]) {
+      expect(rows.find(([name]) => name === item)?.[1]).toBe("출국 시기별 변동 참고 범위");
+    }
+  });
+
+  it("2월 28일에 88일을 채우는 마지막 시작일은 12월 3일이다", () => {
+    const start = new Date(Date.UTC(2027, 1, 28) - (SPECIFIED_WORK_DAYS.secondVisa - 1) * 86_400_000);
+    expect(start.toISOString().slice(0, 10)).toBe("2026-12-03");
+    expect(SPECIFIED_WORK_DAYS.secondVisaNew - SPECIFIED_WORK_DAYS.secondVisa).toBe(32);
   });
 });
 

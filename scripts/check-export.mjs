@@ -36,6 +36,8 @@ for (const [route, html] of pages) {
   const isCalculator = route === "/" || route.startsWith("/calculators/");
   check(!isCalculator || types.includes("WebApplication"), `${route}: WebApplication 이 없습니다`);
   check(!(isCalculator || route.startsWith("/guides/")) || types.includes("FAQPage"), `${route}: FAQPage 가 없습니다`);
+  check(!route.startsWith("/guides/") || types.includes("Article"), `${route}: Article 이 없습니다`);
+  check(!route.startsWith("/guides/") || /<a [^>]*href="\/calculators\/[^>]*bg-net|<a [^>]*bg-net[^>]*href="\/calculators\//.test(html), `${route}: 계산기 버튼이 없습니다`);
 
   for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#]*)"/g)) {
     check(pages.has(href), `${route}: 없는 페이지로 가는 링크 ${href}`);

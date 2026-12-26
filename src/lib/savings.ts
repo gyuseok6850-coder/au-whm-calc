@@ -11,6 +11,13 @@ export interface MonthlyCosts {
   insurance: number;
 }
 
+/** 계산기 기본값과 가이드 예산표가 함께 쓰는 예시 금액. 호주 평균이 아니다. */
+export const EXAMPLE_COSTS = {
+  weekly: { rent: 250, food: 120, transport: 50, other: 60 },
+  monthly: { phone: 30, insurance: 60 },
+  setupCost: 3_500,
+} as const;
+
 export interface SavingsPlan {
   yearlyIncome: number;
   yearlyCosts: number;

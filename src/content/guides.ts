@@ -11,6 +11,7 @@ import { dasp, superBalance } from "@/lib/super";
 import { foreignResidentTax, noTfnTax, whmTax } from "@/lib/tax";
 import { DEFAULT_MULTIPLIERS, weeklyPay } from "@/lib/wage";
 import type { Faq } from "@/components/ui";
+import { JOURNEY_GUIDES } from "./guides-journey";
 
 export interface GuideSection {
   heading: string;
@@ -26,8 +27,12 @@ export interface Guide {
   summary: string;
   sections: GuideSection[];
   faqs: Faq[];
-  calculator: RoutePath;
+  /** 글 아래에 링크할 계산기 */
+  calculators: RoutePath[];
   sources: SourceKey[];
+  /** 처음 올린 날과 공식 자료를 마지막으로 확인한 날 */
+  publishedOn?: string;
+  verifiedOn?: string;
 }
 
 const MIN = aud(NATIONAL_MINIMUM_WAGE);
@@ -107,7 +112,7 @@ export const GUIDES: Guide[] = [
         a: "기술을 보여 주는 데 필요한 짧은 시간이고 직접 감독을 받는 경우에만 무급이 허용됩니다. 그보다 길게 일하거나 실제 업무를 맡았다면 그 시간의 임금을 받아야 합니다.",
       },
     ],
-    calculator: "/calculators/wage",
+    calculators: ["/calculators/wage"],
     sources: ["minimumWage", "wageReview", "payCalculator", "visaWorkers"],
   },
   {
@@ -175,7 +180,7 @@ export const GUIDES: Guide[] = [
         a: "네. 해외에서도 myTax나 등록 세무사를 통해 신고할 수 있습니다. 환급금은 호주 은행 계좌로 받는 것이 간단하므로 환급이 끝날 때까지 계좌를 닫지 않는 편이 좋습니다.",
       },
     ],
-    calculator: "/calculators/tax",
+    calculators: ["/calculators/tax"],
     sources: ["whmRates", "schedule15", "whmGuide", "whmEmployers", "residentRates"],
   },
   {
@@ -252,7 +257,7 @@ export const GUIDES: Guide[] = [
         a: "먼저 고용주와 펀드에 확인하고, 해결되지 않으면 ATO에 미납 Super를 신고할 수 있습니다. 급여명세서와 근무 기록이 근거가 되므로 출국 전에 모두 저장해 두세요.",
       },
     ],
-    calculator: "/calculators/super-dasp",
+    calculators: ["/calculators/super-dasp"],
     sources: ["dasp", "paydaySuper", "superGuarantee"],
   },
   {
@@ -326,7 +331,8 @@ export const GUIDES: Guide[] = [
         a: "정규 근무시간에 한 주말·공휴일 근무라면 할증을 포함한 금액에 Super가 붙습니다. 초과근무 수당에는 대체로 붙지 않습니다.",
       },
     ],
-    calculator: "/calculators/wage",
+    calculators: ["/calculators/wage"],
     sources: ["hospitalityAward", "retailAward", "payCalculator", "minimumWage"],
   },
+  ...JOURNEY_GUIDES,
 ];

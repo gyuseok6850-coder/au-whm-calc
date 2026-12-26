@@ -71,12 +71,12 @@ export function FaqSection({ faqs }: { faqs: readonly Faq[] }) {
   );
 }
 
-export function SourceList({ keys }: { keys: readonly SourceKey[] }) {
+export function SourceList({ keys, verifiedOn = VERIFIED_ON }: { keys: readonly SourceKey[]; verifiedOn?: string }) {
   return (
     <section className="max-w-2xl">
       <h2 className="text-lg">공식 출처</h2>
       <p className="mt-1 text-sm text-soft">
-        {FISCAL_YEAR} 회계연도(2026년 7월 1일~2027년 6월 30일) 기준, {VERIFIED_ON} 확인
+        {FISCAL_YEAR} 회계연도(2026년 7월 1일~2027년 6월 30일) 기준, {verifiedOn} 확인
       </p>
       <ul className="mt-3 space-y-2 text-[0.9375rem]">
         {keys.map((key) => (

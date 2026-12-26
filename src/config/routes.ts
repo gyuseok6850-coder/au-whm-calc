@@ -84,6 +84,46 @@ export const ROUTES = [
       "토요일·일요일·공휴일·야간 근무에 붙는 페널티 레이트의 구조와 캐주얼 로딩 계산에서 자주 틀리는 부분, 급여명세서 확인 순서를 설명합니다.",
   },
   {
+    path: "/guides/tfn-application-guide",
+    group: "guide",
+    label: "TFN 신청 방법",
+    title: "호주 TFN 신청 방법과 28일 규칙, 미제출 시 세금 | 호주 워홀 계산소",
+    description:
+      "호주 도착 후 TFN을 무료로 신청하는 순서와 우편 주소 준비, TFN declaration 작성법, 번호가 늦게 올 때 급여에서 세금이 얼마나 더 빠지는지 정리했습니다.",
+  },
+  {
+    path: "/guides/second-third-visa-88days",
+    group: "guide",
+    label: "세컨·써드 비자 88일",
+    title: "호주 세컨 비자 88일 계산법과 2027년 3월 120일 변경 | 호주 워홀 계산소",
+    description:
+      "세컨·써드 워홀 비자의 88일·179일 세는 법, 인정되는 업종과 지역, 2027년 3월 1일부터 바뀌는 120일 요건과 등록·추첨 절차를 설명합니다.",
+  },
+  {
+    path: "/guides/tfn-vs-abn-uber-delivery",
+    group: "guide",
+    label: "TFN과 ABN 차이",
+    title: "TFN과 ABN 차이 – 우버이츠 배달·청소 일의 세금과 연금 | 호주 워홀 계산소",
+    description:
+      "직원(TFN)과 개인 사업자(ABN)의 세금, Super, 주말 수당 차이를 비교하고, 배달 앱과 청소 일에서 ABN을 요구받았을 때 확인할 점을 정리했습니다.",
+  },
+  {
+    path: "/guides/australian-tax-return-2026",
+    group: "guide",
+    label: "텍스리턴 신고",
+    title: "호주 텍스리턴 2026 신고 기간·방법·실수 방지 (워홀) | 호주 워홀 계산소",
+    description:
+      "7월 1일부터 6월 30일까지 번 소득을 언제 어떻게 신고하는지, myTax 입력 순서와 귀국 전후의 신고 방법, 환급이 줄거나 늦어지는 실수를 안내합니다.",
+  },
+  {
+    path: "/guides/whm-initial-budget-checklist",
+    group: "guide",
+    label: "초기 비용 예산표",
+    title: "호주 워홀 초기 비용 예산표와 출국 체크리스트 | 호주 워홀 계산소",
+    description:
+      "비자·항공·숙소·생활비를 나눠 적는 초기 정착 예산표와 첫 급여까지 필요한 금액, 정착비를 회수하는 시점, 출국 전후 체크리스트를 담았습니다.",
+  },
+  {
     path: "/about",
     group: "info",
     label: "소개",
