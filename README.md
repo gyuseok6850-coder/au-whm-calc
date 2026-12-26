@@ -1,6 +1,6 @@
 # 호주 워홀 계산소
 
-2026–27 회계연도 기준 호주 워킹홀리데이 시급·세금·Super 실수령 계산기. Next.js 정적 내보내기로 만들며 서버, 계정, 외부 API 호출이 없습니다.
+2026–27 회계연도 기준 호주 워킹홀리데이 시급·세금·Super 실수령 계산기. Next.js 정적 내보내기로 만들며 서버와 계정이 없습니다. 계산은 모두 브라우저에서 하며, 방문 통계(Vercel Web Analytics) 말고는 외부로 보내는 요청이 없습니다.
 
 ## 명령
 
@@ -14,9 +14,10 @@
 
 ## 배포 전에 할 일
 
-1. `src/config/site.ts` 의 `contactEmail` 을 운영용 주소로 바꿉니다. `@example.com` 인 동안에는 메일 링크가 나타나지 않습니다.
+1. 문의 이메일은 `src/config/site.ts` 의 `contactEmail` 에서 바꿉니다. 문의 페이지에만 나타납니다.
 2. 실제 도메인을 환경 변수 `NEXT_PUBLIC_SITE_URL` 로 지정합니다. canonical, OpenGraph, 사이트맵에 쓰입니다. 지정하지 않으면 Vercel 프로덕션 도메인을 씁니다.
 3. AdSense 스크립트를 넣을 때 `/privacy` 의 광고 항목도 함께 고칩니다.
+4. 방문 통계는 `src/app/layout.tsx` 의 Vercel Web Analytics 로 모읍니다. Vercel 프로젝트의 Analytics 메뉴가 켜져 있어야 합니다.
 
 ## 매년 7월에 할 일
 

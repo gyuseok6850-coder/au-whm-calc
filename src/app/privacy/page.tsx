@@ -8,7 +8,7 @@ export const metadata = pageMetadata("/privacy");
 export default function Page() {
   return (
     <InfoPage heading="개인정보처리방침">
-      <p>시행일: 2026년 12월 25일</p>
+      <p>시행일: 2026년 12월 26일</p>
       <p>{site.name}(이하 “사이트”)는 회원 가입을 받지 않으며, 계산기에 입력한 내용을 수집하지 않습니다.</p>
       <h2>계산기에 입력한 값</h2>
       <p>
@@ -24,6 +24,17 @@ export default function Page() {
       <p>
         사이트를 제공하는 호스팅 업체는 보안과 장애 대응을 위해 IP 주소, 브라우저 종류, 접속 시각, 요청한 페이지 같은
         기술 정보를 자동으로 기록할 수 있습니다. 사이트 운영자는 이 기록으로 개별 이용자를 식별하지 않습니다.
+      </p>
+      <h2>방문 통계</h2>
+      <p>
+        어떤 페이지가 얼마나 쓰이는지 알기 위해 호스팅 업체 Vercel의 Web Analytics를 사용합니다. 방문한 페이지 주소,
+        유입 경로, 대략적인 지역, 기기와 브라우저 종류가 익명 통계로 기록됩니다. 쿠키를 쓰지 않고, 접속 요청으로 만든
+        임시 식별값으로 방문자를 구분하며 이 값은 24시간이 지나면 폐기됩니다. 계산기에 입력한 값은 포함되지 않습니다.
+        자세한 내용은{" "}
+        <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">
+          Vercel Web Analytics 개인정보 안내
+        </a>
+        에서 확인할 수 있습니다.
       </p>
       <h2>광고와 쿠키</h2>
       <p>

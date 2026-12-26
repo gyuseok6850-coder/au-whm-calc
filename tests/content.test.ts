@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ROUTES } from "@/config/routes";
-import { hasContactEmail, site } from "@/config/site";
+import { site } from "@/config/site";
 import { GUIDES } from "@/content/guides";
 import { firstPay } from "@/lib/wage";
 
@@ -42,9 +42,9 @@ describe("배포 설정", () => {
     );
   });
 
-  it("개인 Gmail 이 들어 있지 않고, 자리표시자는 링크로 내보내지 않는다", () => {
-    expect(site.contactEmail).not.toMatch(/@gmail\.com$/);
-    expect(hasContactEmail).toBe(!site.contactEmail.endsWith("@example.com"));
+  it("문의 이메일이 자리표시자가 아닌 실제 주소다", () => {
+    expect(site.contactEmail).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
+    expect(site.contactEmail).not.toMatch(/example/);
   });
 
   it("공유 이미지에 적힌 금액이 계산 결과와 같다", () => {

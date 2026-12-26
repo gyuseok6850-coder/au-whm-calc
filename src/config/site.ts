@@ -1,4 +1,4 @@
-/** 배포 전에 확인할 값: url 과 contactEmail */
+/** 사이트 이름, 주소, 문의 이메일 */
 export const site = {
   name: "호주 워홀 계산소",
   tagline: "2026–27 호주 워홀·유학생 시급·세금·연금(Super) 실수령 계산기",
@@ -12,8 +12,6 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "https://au-whm-calc.example.com")
   ).replace(/\/+$/, ""),
-  /** 자리표시자. 운영용 주소로 바꾸면 문의 페이지에 메일 링크가 나타난다. */
-  contactEmail: "contact@example.com",
+  /** 문의 페이지에만 공개하는 주소 */
+  contactEmail: "gyuseok6850@gmail.com",
 };
-
-export const hasContactEmail = !site.contactEmail.endsWith("@example.com");

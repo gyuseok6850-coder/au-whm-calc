@@ -1,5 +1,5 @@
 import { InfoPage } from "@/components/info-page";
-import { hasContactEmail, site } from "@/config/site";
+import { site } from "@/config/site";
 import { SOURCES } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,12 +18,7 @@ export default function Page() {
     <InfoPage heading="문의하기">
       <p>계산이 틀렸거나 공식 수치가 바뀌었다면 알려 주세요. 확인한 뒤 고치겠습니다.</p>
       <p className="text-lg">
-        이메일:{" "}
-        {hasContactEmail ? (
-          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-        ) : (
-          <span>{site.contactEmail} (예시 주소이며, 문의용 메일은 준비 중입니다)</span>
-        )}
+        이메일: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
       </p>
       <h2>함께 적어 주면 빨리 확인할 수 있어요</h2>
       <ul>

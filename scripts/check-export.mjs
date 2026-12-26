@@ -25,7 +25,10 @@ for (const [route, html] of pages) {
     check(html.includes(`property="${property}"`), `${route}: ${property} 가 없습니다`);
   }
   check((html.match(/<h1[ >]/g) ?? []).length === 1, `${route}: h1 이 하나가 아닙니다`);
-  check(!/\bNaN\b|gmail\.com/.test(html), `${route}: NaN 또는 Gmail 주소가 있습니다`);
+  check(!/\bNaN\b/.test(html), `${route}: NaN 이 있습니다`);
+  const hasMailLink = /href="mailto:[^"@]+@[^"@]+"/.test(html);
+  check(hasMailLink === (route === "/contact"), `${route}: 메일 링크는 문의 페이지에만 있어야 합니다`);
+  check(route === "/contact" || !html.includes("gmail.com"), `${route}: 문의 페이지 밖에 메일 주소가 있습니다`);
 
   const types = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(
     ([, json]) => JSON.parse(json)["@type"],
