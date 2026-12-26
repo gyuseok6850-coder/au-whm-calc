@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: site.tagline,
   applicationName: site.name,
   formatDetection: { telephone: false },
+  verification: { google: "CT2zYYQ5oeaj7n4P-QD7nw3AlOS5JSmWQktGYnaN-Hc" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
